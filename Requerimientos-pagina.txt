@@ -1,0 +1,52 @@
+. Sistema de Roles y Permisos (Usuarios)
+La plataforma debe diferenciar claramente qué puede hacer cada persona que ingresa:
+
+Visitante (No registrado): Puede navegar por la página principal, ver la información de contacto, leer la sección "Sobre Nosotros" y visualizar el catálogo de bicicletas/productos.
+
+Cliente (Usuario Registrado): Además de lo anterior, tiene acceso a su propio panel. Puede agendar horas para el taller, cancelar sus citas permitidas y ver el historial de sus reservas.
+
+Administrador (Personal del local): Tiene acceso a un panel de control privado (Dashboard) al que no acceden los clientes. Desde allí gestiona la web.
+
+2. Requerimientos Funcionales (Qué debe hacer el sistema)
+A. Gestión del Catálogo (Panel de Administrador)
+
+Creación de productos: El administrador debe poder subir nuevos artículos.
+
+Campos obligatorios por producto: Imagen principal, Título del producto, Precio (estrictamente en USD) y Detalles/Descripción.
+
+Edición y eliminación: Capacidad de modificar precios, actualizar descripciones o borrar productos que ya no estén a la venta.
+
+B. Visualización del Catálogo (Vista Pública)
+
+Galería dinámica: Los productos subidos por el administrador deben aparecer automáticamente en la página web en forma de cuadrícula (grid).
+
+Tarjetas de producto: Cada ítem debe mostrar su foto, título y precio de forma clara, con la opción de leer más detalles si se hace clic.
+
+C. Sistema de Agenda y Taller (Módulo de Reservas)
+
+Calendario interactivo: Un calendario visual donde el cliente pueda seleccionar un día y un horario disponible.
+
+Bloqueo automático: Si un horario ya fue reservado por otro cliente, debe aparecer inhabilitado (grisado) para evitar superposiciones.
+
+Sincronización con Google Calendar: Integración bidireccional mediante la API de Google.
+
+Si un cliente agenda en la web, el evento se crea automáticamente en el Google Calendar del local.
+
+Si el local anota un cliente manual o bloquea un horario desde su celular en Google Calendar, ese bloque de tiempo desaparece de las opciones disponibles en la web.
+
+3. Reglas de Negocio (Restricciones del local)
+Estas son reglas específicas de Bicicletas Paysandú que el sistema debe respetar matemáticamente:
+
+Restricción de moneda: Todos los campos de precio en el catálogo y base de datos deben procesarse y mostrarse con la etiqueta de Dólares Estadounidenses (USD).
+
+Límites de la Agenda (Horario Comercial): El calendario web solo debe permitir reservas dentro de sus horas operativas reales:
+
+Lunes a Viernes: 8:00 a 12:00 y 15:00 a 19:00.
+
+Sábados: 8:30 a 12:30.
+
+Domingos: Sistema bloqueado por completo.
+
+4. Requerimientos No Funcionales (Diseño y Rendimiento)
+Diseño Adaptable (Responsive): La plataforma debe funcionar perfectamente en teléfonos móviles, ya que la mayoría de los usuarios agendarán desde allí.
+Seguridad: Las contraseñas de los usuarios deben estar encriptadas en la base de datos y la conexión debe realizarse bajo el protocolo seguro HTTPS.
